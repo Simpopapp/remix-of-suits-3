@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import {
@@ -99,9 +98,9 @@ function StudyPage() {
   const navigate = Route.useNavigate();
   const { user, loading: authLoading } = useAuth();
   const queryClient = useQueryClient();
-  const fetchStates = useServerFn(getLearningStates);
-  const saveSession = useServerFn(saveStudySession);
-  const fetchMap = useServerFn(getFamiliarity);
+  const fetchStates = getLearningStates;
+  const saveSession = saveStudySession;
+  const fetchMap = getFamiliarity;
   const mapQuery = useQuery({
     queryKey: ["familiarity", user?.id],
     queryFn: () => fetchMap(),

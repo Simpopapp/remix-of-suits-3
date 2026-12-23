@@ -45,3 +45,8 @@ null
 
 ## Knowledge map architecture
 - Keep self-reported vocabulary familiarity separate from review evidence; derive initial scheduling in pure helpers so classification never inflates study metrics.
+
+## Independent hosting
+- Keep the standalone Bun/SQLite service outside the Worker import graph; the browser calls its same-origin API, so persistent filesystem access never runs in the platform Worker.
+- Use the existing TanStack Router for the standalone CSR bundle; keep the editor's TanStack Start entry intact to preserve preview compatibility.
+- Store private runtime files outside the repository by default and never serve or commit them; GitHub contains reproducible code, not personal account records.

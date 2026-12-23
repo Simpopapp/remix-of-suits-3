@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+.output
+.oj-cache
+.env
+.env.*
+*.local
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.opencode
+runtime-skills

@@ -21,7 +21,7 @@ import { categories, categoryMap } from "@/data/types";
 import { getItem } from "@/data/vocabulary";
 import { calculateStreak, masteryLabel, type ReviewState } from "@/lib/learning";
 import { getProgress } from "@/lib/progress.functions";
-import { supabase } from "@/integrations/supabase/client";
+import { localAccount } from "@/lib/local-auth";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   loader: () => getProgress(),
@@ -131,7 +131,7 @@ function DashboardPage() {
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    await localAccount.auth.signOut();
     await router.invalidate();
     await navigate({ to: "/entrar", replace: true });
   }

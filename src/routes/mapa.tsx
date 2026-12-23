@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -70,8 +69,8 @@ interface HistoryEntry {
 function KnowledgeMap() {
   const { user, loading } = useAuth();
   const queryClient = useQueryClient();
-  const fetchMap = useServerFn(getFamiliarity);
-  const persist = useServerFn(saveFamiliarity);
+  const fetchMap = getFamiliarity;
+  const persist = saveFamiliarity;
   const mapQuery = useQuery({
     queryKey: ["familiarity", user?.id],
     queryFn: () => fetchMap(),

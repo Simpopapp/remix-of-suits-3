@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../src/data/**/*.ts",
+    "../src/lib/learning.ts",
+    "../src/lib/familiarity.ts",
+    "../src/lib/familiarity.schema.ts"
+  ],
+  "compilerOptions": { "types": ["bun", "vite/client", "vitest/globals"] }
+}
